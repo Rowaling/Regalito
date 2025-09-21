@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡¡¡SORPRESA!!!</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            overflow: hidden;
+            }
+
+        .screen {
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            width: 100%;
+            height: 100vh;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transition: opacity 0.5s ease;
+            opacity: 0;
+            }
+
+        .screen.active {
+            display: flex;
+            opacity: 1;
+            z-index: 2;
+            }
+
+        #lockScreen {
+            background-color: #e0e0e0;
+            }
+
+        .lock-container {
+            background-color: #f5f5f5;
+            border-radius: 15px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            }
+
+        .lock-image {
+            width: 200px;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 1px 5px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            }
+
+        .lock-prompt {
+            color: #777;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+            }
+
+        .password-input {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            width: 250px;
+            box-sizing: border-box;
+            }
+
+        .unlock-button {
+            background-color: #5cb85c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            }
+
+        .unlock-button:hover {
+            background-color: #4cae4c;
+            }
+
+        .error-message {
+            color: red;
+            margin-top: 10px;
+            }
+
+        .bouquet-container {
+            padding: 20px;
+            max-width: 600px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-radius: 15px;
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            text-align: center;
+            }
+
+        .bouquet-img {
+            width: 80%;
+            max-width: 300px;
+            height: auto;
+            margin: 20px auto;
+            animation: float-bouquet 3s ease-in-out infinite alternate;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 3px solid #fff;
+            border-radius: 10px;
+            }
+
+        h1 {
+            color: #ffc107;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            }
+
+        p {
+            font-size: 1.2em;
+            line-height: 1.6;
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: justify;
+            }
+
+        @keyframes float-bouquet {
+            0% { transform: translateY(0);}
+            100% { transform: translateY(-15px) rotate(-1deg);}
+            }
+
+        .heart-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            }
+
+        .heart-particle {
+            position: absolute;
+            animation: fall-down linear forwards;
+            color: pink;
+            }
+
+        @keyframes fall-down {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+                }
+            100% {
+                transform: translateY(-500px) scale(1.5);
+                opacity: 0;
+                }
+            }
+    </style>
+</head>
+<body>
+    <div id="lockScreen" class="screen active">
+        <div class="lock-container">
+            <img src="sobrecarta.jpg" alt="Imagen de bloqueo" class="lock-image">
+            <div class="lock-prompt">
+                <span>🔑 Ingresa la contraseña (máximo 13 caracteres)</span>
+            </div>
+            <input type="password" id="password" class="password-input" maxlength="15">
+            <button class="unlock-button" onclick="checkPassword()">Desbloquear</button>
+            <p id="errorMessage" class="error-message"></p>
+        </div>
+    </div>
+    
+    <div id="bouquetScreen" class="screen">
+        <div class="bouquet-container">
+            <img src="florecitas.jpg" alt="Ramo de flores amarillas" class="bouquet-img">
+            <h1>¡Para ti, con cariño 💕!</h1>
+            <p>Bueno, es la primera vez que hago algo como esto, pero lo que más espero es que te guste muchisimo un detallito como este. Como leí en alguna parte, las flores amarillas representan un inicio para algo especial como una relacion de amistad, o en este caso algo más eso, y por eso te hago este presente para que este dia sea tu felicidad, asi como tu llenas los dias y tambien mi vida jajaj.❤️‍🩹</p>
+        </div>
+    </div>
+
+    <script>
+        const correctPassword = "gorfil321oño";
+        let heartInterval;
+        const passwordInput = document.getElementById("password");
+        let timeout;
+
+        passwordInput.addEventListener('input', function() {
+            clearTimeout(timeout);
+            passwordInput.type = 'text';
+            timeout = setTimeout(() => {
+                passwordInput.type = 'password';
+            }, 10000);
+        });
+        
+        function checkPassword() {
+            const enteredPassword = document.getElementById("password").value;
+            const errorMessageElement = document.getElementById("errorMessage");
+
+            clearTimeout(timeout);
+
+            if (enteredPassword === correctPassword) {
+                document.getElementById('lockScreen').classList.remove('active');
+                document.getElementById('bouquetScreen').classList.add('active');
+                createHeartParticles();
+            } else {
+                errorMessageElement.textContent = "Contraseña Incorrecta.";
+            }
+        }
+    </script>
+</body>
+</html>
